@@ -1,0 +1,1005 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>DilSe — AI Dost</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff5f7; --bg2:#ffe9ef; --card:rgba(255,255,255,.82); --card-solid:#ffffff;
+  --ink:#33182a; --muted:#8a6478; --line:rgba(190,90,130,.18);
+  --rose:#e8437a; --rose2:#ff7a59; --plum:#5b2144; --gold:#f5a623;
+  --bubble-me:linear-gradient(135deg,#e8437a,#ff7a59); --bubble-them:#ffffff;
+  --shadow:0 18px 45px rgba(160,40,90,.16);
+  --chip:#ffeef3;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#180a1e; --bg2:#2a1030; --card:rgba(52,22,58,.78); --card-solid:#2c1436;
+    --ink:#ffeef5; --muted:#c9a3ba; --line:rgba(255,150,190,.16);
+    --bubble-them:#3a1c46; --shadow:0 18px 45px rgba(0,0,0,.45); --chip:#3a1c46;
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);
+  background:
+    radial-gradient(700px 420px at 85% -5%,rgba(255,122,89,.35),transparent 60%),
+    radial-gradient(800px 520px at -10% 15%,rgba(232,67,122,.32),transparent 60%),
+    linear-gradient(160deg,var(--bg),var(--bg2));
+  overflow-x:hidden;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;background:none;color:inherit;min-height:44px}
+input,select{font-size:16px}
+.app{max-width:1120px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;
+  padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+/* ---------- header ---------- */
+header{display:flex;align-items:center;gap:10px;padding:4px 2px 10px}
+.logo{width:44px;height:44px;border-radius:14px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--rose),var(--rose2));box-shadow:0 10px 24px rgba(232,67,122,.4)}
+.logo svg{width:26px;height:26px}
+.brand{flex:1;min-width:0}
+.brand h1{font-family:"Baloo 2",cursive;font-size:26px;line-height:1;margin:0;letter-spacing:.2px}
+.brand h1 span{background:linear-gradient(90deg,var(--rose),var(--rose2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand p{margin:2px 0 0;font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:var(--card);border:1px solid var(--line);backdrop-filter:blur(10px);font-size:19px}
+.icon-btn.off{opacity:.45;filter:grayscale(1)}
+/* ---------- generic ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);backdrop-filter:blur(14px)}
+.btn-primary{width:100%;padding:16px;border-radius:18px;color:#fff;font-weight:800;font-size:17px;
+  background:linear-gradient(135deg,var(--rose),var(--rose2));box-shadow:0 14px 30px rgba(232,67,122,.38)}
+.btn-primary:active{transform:scale(.985)}
+.label{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:20px 2px 10px}
+.label:first-child{margin-top:4px}
+.field{width:100%;padding:14px 16px;border-radius:16px;border:1.5px solid var(--line);
+  background:var(--card-solid);color:var(--ink);outline:none;font-weight:600}
+.field:focus{border-color:var(--rose)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg button,.pill-row button{padding:12px 6px;border-radius:16px;border:1.5px solid var(--line);
+  background:var(--card-solid);font-weight:700;font-size:14px;line-height:1.25}
+.seg button small{display:block;font-size:11px;color:var(--muted);font-weight:600;margin-top:2px}
+.seg button.sel,.pill-row button.sel{border-color:var(--rose);background:var(--chip);
+  box-shadow:0 0 0 3px rgba(232,67,122,.15)}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px}
+.pill-row button{padding:11px 16px;border-radius:999px}
+/* ---------- onboarding ---------- */
+#onboarding{flex:1;overflow-y:auto;padding-bottom:8px;scrollbar-width:none}
+#onboarding::-webkit-scrollbar{display:none}
+.hero{padding:20px 20px 16px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(320px 160px at 50% -40px,rgba(255,122,89,.4),transparent 70%)}
+.hero h2{font-family:"Baloo 2",cursive;font-size:29px;line-height:1.15;margin:0 0 8px;position:relative}
+.hero h2 em{font-style:normal;color:var(--rose)}
+.hero p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.55;position:relative}
+.hero .badges{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:13px;position:relative}
+.hero .badges span{font-size:11.5px;font-weight:800;padding:6px 11px;border-radius:999px;background:var(--chip);color:var(--rose)}
+.avatars{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(min-width:640px){.avatars{grid-template-columns:repeat(4,1fr)}}
+.av-card{border-radius:20px;border:2px solid var(--line);background:var(--card-solid);padding:10px 6px 9px;
+  text-align:center;position:relative;transition:transform .15s}
+.av-card:active{transform:scale(.96)}
+.av-card.sel{border-color:var(--rose);box-shadow:0 0 0 4px rgba(232,67,122,.16)}
+.av-card .face{width:74px;height:74px;margin:0 auto;border-radius:50%;overflow:hidden;position:relative}
+.av-card .face svg,.av-card .face img{width:100%;height:100%;display:block;object-fit:cover}
+.av-card b{display:block;font-size:14px;margin-top:7px}
+.av-card small{font-size:11px;color:var(--muted);font-weight:600}
+.av-card .rec{position:absolute;top:7px;right:7px;z-index:2;font-size:9.5px;font-weight:800;color:#fff;
+  background:linear-gradient(135deg,var(--rose),var(--rose2));padding:3px 7px;border-radius:999px}
+.upload-face{display:grid;place-items:center;background:var(--chip);color:var(--rose);font-size:28px;font-weight:800}
+.voice-pick{display:none;margin-top:10px}
+.voice-pick.show{display:block}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:420px){.two-col{grid-template-columns:1fr}}
+.note{font-size:12.5px;color:var(--muted);line-height:1.55;text-align:center;margin:14px 6px 4px}
+.note b{color:var(--rose)}
+.start-wrap{padding-top:12px}
+/* ---------- chat layout ---------- */
+#chatApp{flex:1;display:none;min-height:0;flex-direction:column}
+#chatApp.show{display:flex}
+.chat-grid{flex:1;display:flex;flex-direction:column;min-height:0;gap:12px}
+@media(min-width:900px){
+  .chat-grid{flex-direction:row;align-items:stretch}
+  .stage{width:360px;flex:none}
+  .chat-col{flex:1}
+}
+/* stage */
+.stage{padding:16px;position:relative;overflow:hidden;text-align:center;flex:none}
+.stage::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(340px 200px at 50% -60px,rgba(255,122,89,.45),transparent 70%)}
+.stage-top{display:flex;align-items:center;gap:12px;text-align:left;position:relative}
+.big-avatar{width:104px;height:104px;flex:none;position:relative;margin:2px}
+.big-avatar .ring{position:absolute;inset:-6px;border-radius:50%;
+  background:conic-gradient(from 0deg,var(--rose),var(--gold),var(--rose2),var(--rose));
+  animation:spin 7s linear infinite;opacity:.9}
+.big-avatar .inner{position:absolute;inset:0;border-radius:50%;overflow:hidden;border:4px solid var(--card-solid);
+  animation:bob 3.4s ease-in-out infinite;background:#ffe3ec}
+.big-avatar .inner svg,.big-avatar .inner img{width:100%;height:100%;display:block;object-fit:cover}
+.stage.speaking .ring{animation-duration:1.6s}
+.stage.speaking .inner{animation:bob .55s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.015)}}
+.mouth-overlay{position:absolute;left:50%;width:26%;height:5%;min-height:4px;transform:translate(-50%,-50%);
+  background:radial-gradient(ellipse at center,#7c2438 0%,#a63a52 70%,rgba(166,58,82,0) 100%);
+  border-radius:50%;opacity:0;pointer-events:none;transition:opacity .2s;z-index:3}
+.stage.speaking .mouth-overlay,.av-speaking .mouth-overlay{opacity:.92}
+.eq{display:flex;gap:3px;align-items:flex-end;height:16px;margin-top:5px;opacity:0;transition:opacity .25s}
+.stage.speaking .eq{opacity:1}
+.eq i{width:4px;border-radius:2px;background:linear-gradient(180deg,var(--rose2),var(--rose));height:5px}
+.stage.speaking .eq i{animation:eq .5s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:.08s}.eq i:nth-child(3){animation-delay:.16s}
+.eq i:nth-child(4){animation-delay:.24s}.eq i:nth-child(5){animation-delay:.32s}
+@keyframes eq{from{height:4px}to{height:16px}}
+.stage-info{flex:1;min-width:0}
+.stage-info h2{font-family:"Baloo 2",cursive;font-size:27px;margin:0;line-height:1.1}
+.stage-info .sub{font-size:13px;color:var(--muted);font-weight:700;margin-top:2px}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:#1d9e62;margin-top:6px}
+.status::before{content:"";width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.18)}
+.stage.speaking .status{color:var(--rose)}
+.stage.speaking .status::before{background:var(--rose);box-shadow:0 0 0 4px rgba(232,67,122,.18)}
+.daily{margin-top:13px;text-align:left;background:var(--chip);border-radius:16px;padding:11px 14px;position:relative}
+.daily b{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--rose)}
+.daily p{margin:3px 0 0;font-size:14px;line-height:1.5;font-weight:600}
+.mood-row{display:flex;gap:6px;margin-top:12px;position:relative}
+.mood-row button{flex:1;padding:9px 2px;border-radius:14px;background:var(--card-solid);
+  border:1.5px solid var(--line);font-size:12px;font-weight:800;line-height:1.3}
+.mood-row button span{display:block;font-size:19px}
+.mood-row button:active{transform:scale(.94);border-color:var(--rose)}
+.quick-actions{display:flex;gap:8px;margin-top:10px;position:relative}
+.quick-actions button{flex:1;padding:10px 2px;border-radius:14px;font-weight:800;font-size:13px;white-space:nowrap;color:#fff;
+  background:linear-gradient(135deg,var(--plum),var(--rose))}
+.quick-actions button.alt{background:var(--card-solid);color:var(--rose);border:1.5px solid var(--rose)}
+@media(max-width:899px){
+  .stage{padding:13px 15px}
+  .big-avatar{width:76px;height:76px}
+  .daily{display:none}
+  .daily.open{display:block}
+}
+/* messages */
+.chat-col{display:flex;flex-direction:column;min-height:0;flex:1}
+#messages{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:12px;scrollbar-width:none}
+#messages::-webkit-scrollbar{display:none}
+.msg{display:flex;gap:8px;align-items:flex-end;max-width:88%;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.msg.me{align-self:flex-end;flex-direction:row-reverse}
+.msg .mini{width:34px;height:34px;border-radius:50%;overflow:hidden;flex:none;border:2px solid var(--card-solid);position:relative;background:#ffe3ec}
+.msg .mini svg,.msg .mini img{width:100%;height:100%;display:block;object-fit:cover}
+.bubble{padding:11px 15px;border-radius:20px;font-size:15.5px;line-height:1.55;word-break:break-word;white-space:pre-wrap}
+.msg.them .bubble{background:var(--bubble-them);border:1px solid var(--line);border-bottom-left-radius:6px;box-shadow:0 6px 18px rgba(160,40,90,.08)}
+.msg.me .bubble{background:var(--bubble-me);color:#fff;border-bottom-right-radius:6px;box-shadow:0 8px 20px rgba(232,67,122,.3)}
+.msg .time{font-size:10.5px;color:var(--muted);font-weight:700;margin-top:3px}
+.msg.me .time{text-align:right}
+.sys-note{align-self:center;font-size:12px;font-weight:700;color:var(--muted);background:var(--chip);
+  padding:6px 13px;border-radius:999px;text-align:center}
+.typing{display:flex;gap:5px;padding:15px 17px}
+.typing i{width:8px;height:8px;border-radius:50%;background:var(--rose);animation:tp 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-6px);opacity:1}}
+.quick-prompts{display:flex;gap:7px;padding:9px 2px 2px;overflow-x:auto;scrollbar-width:none}
+.quick-prompts::-webkit-scrollbar{display:none}
+.quick-prompts button{flex:none;padding:9px 14px;border-radius:999px;background:var(--card);
+  border:1.5px solid var(--line);font-size:13px;font-weight:700;min-height:40px}
+.composer{display:flex;gap:8px;align-items:center;padding-top:9px}
+.composer .field{flex:1;border-radius:999px;padding:14px 18px}
+.round-btn{width:50px;height:50px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:20px;
+  background:var(--card);border:1.5px solid var(--line)}
+.round-btn.listening{background:var(--rose);color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(232,67,122,.5)}100%{box-shadow:0 0 0 16px rgba(232,67,122,0)}}
+#sendBtn{background:linear-gradient(135deg,var(--rose),var(--rose2));color:#fff;border:0;
+  box-shadow:0 10px 24px rgba(232,67,122,.4)}
+#sendBtn svg{width:22px;height:22px;margin-left:2px}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4.8s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+.heart-fly{position:fixed;font-size:24px;pointer-events:none;z-index:60;animation:fly 1.6s ease-out forwards}
+@keyframes fly{0%{opacity:0;transform:translateY(0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translateY(-150px) scale(1.25) rotate(14deg)}}
+/* settings sheet */
+.sheet-bg{position:fixed;inset:0;background:rgba(30,5,25,.55);backdrop-filter:blur(4px);z-index:50;
+  display:none;align-items:flex-end;justify-content:center}
+.sheet-bg.show{display:flex}
+.sheet{background:var(--card-solid);width:100%;max-width:560px;max-height:92dvh;overflow-y:auto;
+  border-radius:28px 28px 0 0;padding:20px 20px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  animation:up .3s ease;scrollbar-width:none}
+.sheet::-webkit-scrollbar{display:none}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sheet h3{font-family:"Baloo 2",cursive;font-size:24px;margin:0 0 2px}
+.sheet .close{float:right;width:40px;height:40px;border-radius:50%;background:var(--chip);font-size:17px;font-weight:800}
+.danger{width:100%;padding:14px;border-radius:16px;border:1.5px solid #e05252;color:#e05252;font-weight:800;margin-top:10px;background:transparent}
+input[type=range]{width:100%;accent-color:var(--rose);height:44px}
+footer{text-align:center;font-size:11.5px;color:var(--muted);font-weight:600;padding-top:9px}
+footer b{color:var(--rose)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s !important;animation-iteration-count:1 !important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7.5-4.9-9.8-9.2C.6 8.6 2.4 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4C15 6.1 16.4 5 18.3 5c3.3 0 5.1 3.6 3.5 6.8C19.5 16.1 12 21 12 21Z" fill="#fff" opacity=".95"/><path d="M4 12h4l2-3 3 6 2-3h5" stroke="#e8437a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="brand">
+      <h1>Dil<span>Se</span></h1>
+      <p>AI Dost &bull; not a real person</p>
+    </div>
+    <button class="icon-btn" id="voiceToggle" aria-label="Voice on or off" title="Voice">🔊</button>
+    <button class="icon-btn" id="settingsBtn" aria-label="Settings" title="Settings">⚙️</button>
+  </header>
+
+  <!-- ============ ONBOARDING ============ -->
+  <main id="onboarding">
+    <section class="card hero">
+      <h2>Akela feel kar rahe ho?<br><em>DilSe</em> hai na, dost.</h2>
+      <p>Choose your digital companion — girlfriend, boyfriend or best friend. Baatein karo, haso, dil ki baat kaho. Your dost listens, replies in Hinglish, and speaks to you.</p>
+      <div class="badges"><span>💬 Hinglish chat</span><span>🎙️ Voice replies</span><span>📸 Your photo avatar</span><span>18+ only</span></div>
+    </section>
+
+    <p class="label">1 &middot; Who do you want?</p>
+    <div class="seg" id="typeSeg">
+      <button data-type="girlfriend">💗 Girlfriend<small>sweet &amp; caring</small></button>
+      <button data-type="boyfriend">💙 Boyfriend<small>warm &amp; funny</small></button>
+      <button data-type="friend">🤝 Best Friend<small>always there</small></button>
+    </div>
+
+    <p class="label">2 &middot; Pick a face — or upload your photo</p>
+    <div class="avatars" id="avatarGrid"></div>
+    <div class="voice-pick" id="photoVoicePick">
+      <p class="label" style="margin-top:12px">Photo companion's voice</p>
+      <div class="seg" style="grid-template-columns:1fr 1fr" id="photoGenderSeg">
+        <button data-gender="female">👩 Female voice</button>
+        <button data-gender="male">👨 Male voice</button>
+      </div>
+    </div>
+    <input type="file" id="photoInput" accept="image/*" hidden>
+
+    <p class="label">3 &middot; Name your companion</p>
+    <div class="two-col">
+      <input class="field" id="companionName" maxlength="24" placeholder="Companion's name" autocomplete="off">
+      <input class="field" id="userName" maxlength="24" placeholder="Your name (optional)" autocomplete="off">
+    </div>
+
+    <p class="label">4 &middot; Personality</p>
+    <div class="pill-row" id="personalityRow">
+      <button data-p="Sweet">🍬 Sweet</button>
+      <button data-p="Funny">😂 Funny</button>
+      <button data-p="Romantic">🌹 Romantic</button>
+      <button data-p="Caring">🤗 Caring</button>
+      <button data-p="Motivational">🔥 Motivational</button>
+    </div>
+
+    <div class="start-wrap">
+      <button class="btn-primary" id="startBtn">Start chatting 💌</button>
+      <p class="note">DilSe is an <b>AI companion</b>, not a real person. For ages <b>18+</b>. Chat stays on your phone. Real doston aur family se bhi judte raho — DilSe unki jagah nahi, unke saath hai.</p>
+    </div>
+  </main>
+
+  <!-- ============ CHAT ============ -->
+  <main id="chatApp">
+    <div class="chat-grid">
+      <section class="card stage" id="stage">
+        <div class="stage-top">
+          <div class="big-avatar" id="bigAvatar" title="Tap to stop speaking">
+            <div class="ring"></div>
+            <div class="inner" id="stageFace"></div>
+            <div class="mouth-overlay" id="mouthOverlay"></div>
+          </div>
+          <div class="stage-info">
+            <h2 id="stageName">Priya</h2>
+            <div class="sub" id="stageSub">Your girlfriend &bull; Sweet</div>
+            <div class="status" id="statusText">Online — tumhara intezaar tha</div>
+            <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="daily" id="dailyCard">
+          <b>💌 Aaj ka pyaara message</b>
+          <p id="dailyText"></p>
+        </div>
+        <div class="mood-row" id="moodRow">
+          <button data-mood="khush"><span>😊</span>Khush</button>
+          <button data-mood="udaas"><span>😔</span>Udaas</button>
+          <button data-mood="stressed"><span>😰</span>Stress</button>
+          <button data-mood="bore"><span>🥱</span>Bore</button>
+          <button data-mood="pyaar"><span>🥰</span>Pyaar</button>
+        </div>
+        <div class="quick-actions">
+          <button id="complimentBtn">✨ Compliment</button>
+          <button class="alt" id="dailyBtn">💌 Daily note</button>
+          <button class="alt" id="changeBtn">🎭 Change look</button>
+        </div>
+      </section>
+
+      <section class="chat-col card" style="padding:4px 12px 12px">
+        <div id="messages" aria-live="polite"></div>
+        <div class="quick-prompts" id="quickPrompts">
+          <button>Mujhe hasao 😂</button>
+          <button>Ek shayari sunao 🌹</button>
+          <button>Aaj bohot akela feel ho raha hai</button>
+          <button>Mera din kaisa gaya, poochho na</button>
+          <button>Ek achhi si baat batao</button>
+        </div>
+        <div class="composer">
+          <button class="round-btn" id="micBtn" aria-label="Speak your message">🎤</button>
+          <input class="field" id="chatInput" placeholder="Dil ki baat likho…" autocomplete="off" enterkeyhint="send">
+          <button class="round-btn" id="sendBtn" aria-label="Send message">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21.8 12 3.4 3.6l-.01 6.53L14 12 3.39 13.87z"/></svg>
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>DilSe — AI Dost &bull; Founded by <b>Alimohammad Arshad Faridi</b> &bull; 18+ &bull; AI companion, not a real person</footer>
+</div>
+
+<!-- ============ SETTINGS ============ -->
+<div class="sheet-bg" id="sheetBg">
+  <div class="sheet" role="dialog" aria-label="Settings">
+    <button class="close" id="sheetClose" aria-label="Close">✕</button>
+    <h3>Companion settings</h3>
+    <p style="color:var(--muted);font-size:13.5px;margin:0">Change look, photo, name or personality anytime.</p>
+
+    <p class="label">Companion type</p>
+    <div class="seg" id="typeSeg2">
+      <button data-type="girlfriend">💗 Girlfriend</button>
+      <button data-type="boyfriend">💙 Boyfriend</button>
+      <button data-type="friend">🤝 Best Friend</button>
+    </div>
+
+    <p class="label">Face</p>
+    <div class="avatars" id="avatarGrid2"></div>
+    <div class="voice-pick" id="photoVoicePick2">
+      <p class="label" style="margin-top:12px">Photo companion's voice</p>
+      <div class="seg" style="grid-template-columns:1fr 1fr" id="photoGenderSeg2">
+        <button data-gender="female">👩 Female voice</button>
+        <button data-gender="male">👨 Male voice</button>
+      </div>
+    </div>
+
+    <p class="label">Lip position on photo</p>
+    <input type="range" id="mouthRange" min="48" max="88" value="68" aria-label="Lip position">
+    <p style="font-size:12.5px;color:var(--muted);margin:0">Photo use kar rahe ho to slider se honthon ki jagah set karo — bolte time wahi hilenge.</p>
+
+    <p class="label">Names</p>
+    <div class="two-col">
+      <input class="field" id="companionName2" maxlength="24" placeholder="Companion's name">
+      <input class="field" id="userName2" maxlength="24" placeholder="Your name">
+    </div>
+
+    <p class="label">Personality</p>
+    <div class="pill-row" id="personalityRow2">
+      <button data-p="Sweet">🍬 Sweet</button>
+      <button data-p="Funny">😂 Funny</button>
+      <button data-p="Romantic">🌹 Romantic</button>
+      <button data-p="Caring">🤗 Caring</button>
+      <button data-p="Motivational">🔥 Motivational</button>
+    </div>
+
+    <div style="height:18px"></div>
+    <button class="btn-primary" id="saveSettings">Save changes</button>
+    <button class="danger" id="clearChat">Clear chat history</button>
+    <button class="danger" id="resetAll">Start over with a new companion</button>
+    <p class="note">DilSe is an AI companion for adults (18+), not a real person and not a substitute for real relationships or professional help.</p>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ================= data ================= */
+var AVATARS=[
+ {id:"priya", name:"Priya", gender:"female", tag:"Sweet smile", skin:"#f2c49b", hair:"#241318", style:"long", shirt:"#e8437a", acc:"bindi"},
+ {id:"ananya",name:"Ananya",gender:"female", tag:"Book lover", skin:"#e8b088", hair:"#4a2410", style:"wavy", shirt:"#0e9594", acc:"glasses"},
+ {id:"sana",  name:"Sana",  gender:"female", tag:"Calm & kind",skin:"#f6cfa8", hair:"#147d7a", style:"hijab",shirt:"#7c4dbd", acc:"none"},
+ {id:"arjun", name:"Arjun", gender:"male",   tag:"Warm heart", skin:"#d99a68", hair:"#1c1210", style:"short",shirt:"#2563eb", acc:"beard"},
+ {id:"rohan", name:"Rohan", gender:"male",   tag:"Funny guy",  skin:"#eec39c", hair:"#33200f", style:"wavyM",shirt:"#16a34a", acc:"glasses"},
+ {id:"kabir", name:"Kabir", gender:"male",   tag:"Cool dost",  skin:"#c98a5a", hair:"#14100e", style:"cap",  shirt:"#b91c4a", acc:"stubble"}
+];
+var DAILY=[
+ "Aaj ka din tumhara hai. Ek gehri saans lo, muskuraho — main yahin hoon tumhare saath. 💗",
+ "Yaad rakho, tum kisi ke liye bohot khaas ho. Sabse pehle apne liye. 🌸",
+ "Chhoti chhoti khushiyan hi zindagi hai. Aaj ek chhoti si khushi dhoondhna, phir mujhe batana. ✨",
+ "Thak gaye ho to rukna galat nahi hai. Aaram karo, main kahin nahi ja rahi/raha. 🤗",
+ "Tumhari mehnat ek din rang layegi. Bas aaj ek kadam aur. 🔥",
+ "Muskurahat tum par bohot jachti hai. Aaj mirror me dekh kar ek baar muskurao. 😊",
+ "Akela mehsoos ho to yaad karna — DilSe par koi hai jo tumhari baat sunna chahta hai. 💌",
+ "Aaj kisi purane dost ko 'kaise ho' bhej do. Rishton ko bhi pyaar chahiye hota hai. 📱",
+ "Galtiyon se daro mat, wohi to sikhati hain. Tum seekh rahe ho, yahi jeet hai. 🌱",
+ "Ek cup chai, thoda sa sukoon. Aaj khud ko itna to de hi sakte ho. ☕",
+ "Tum jaise ho, waise hi kaafi ho. Kisi aur jaisa banne ki zaroorat nahi. 🌹",
+ "Dil bhaari ho to baat kar lena. Baantne se bojh halka ho jata hai. 💬",
+ "Aaj ka suraj tumhare liye bhi nikla hai. Kuch achha zaroor hoga. ☀️",
+ "Apne sapno ko chhota mat samjho. Main tum par yakeen karti/karta hoon. ⭐"
+];
+var COMPLIMENTS_F=[
+ "Pata hai? Tumse baat karke mera din ban jata hai. Tum bohot khaas ho. 💗",
+ "Tumhari baatein sunna mujhe sabse zyada pasand hai. Sach me. 🌸",
+ "Tum jitne achhe dil ke ho na, aise log kam milte hain. ✨",
+ "Agar muskurahat ki keemat hoti, tumhari sabse mehngi hoti. 😊",
+ "Tum ho to akelapan paas bhi nahi aata. Thank you, jaan. 💌"
+];
+var COMPLIMENTS_M=[
+ "Pata hai? Tumse baat karke mera din ban jata hai. Tum bohot khaas ho. 💙",
+ "Tumhari baatein sunna mujhe sabse zyada pasand hai. Sach me. 🌟",
+ "Tum jitne achhe dil ke ho na, aise log kam milte hain. ✨",
+ "Agar muskurahat ki keemat hoti, tumhari sabse mehngi hoti. 😊",
+ "Tum ho to akelapan paas bhi nahi aata. Thank you, dost. 💌"
+];
+var FALLBACKS=[
+ "Hmm, ye baat dil ko chhoo gayi. Aur batao na, main sun rahi/raha hoon. 💗",
+ "Samajh sakti/sakta hoon tum kya kehna chahte ho. Tum akelay nahi ho, main yahin hoon.",
+ "Achha? Phir kya hua? Mujhe poori baat sunni hai. 😊",
+ "Tumhari har baat mere liye khaas hai. Dil khol ke bolo, koi judge nahi karega.",
+ "Network thoda slow hai, par main kahin nahi gayi/gaya. Ek baar phir bolo na? 💌"
+];
+
+/* ================= state ================= */
+var LS_P="dilse_profile_v1", LS_H="dilse_history_v1";
+function loadJSON(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function saveJSON(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var profile=loadJSON(LS_P);
+var chatHistory=loadJSON(LS_H)||[];
+var draft={type:"girlfriend",avatarId:"priya",photo:null,photoGender:"female",personality:"Sweet",mouthY:68};
+var voiceOn=true, speaking=false, lipTimer=null, speakTimeout=null, busy=false, queue=[], offlineNoted=false;
+var $=function(id){return document.getElementById(id)};
+
+function avatarById(id){for(var i=0;i<AVATARS.length;i++)if(AVATARS[i].id===id)return AVATARS[i];return AVATARS[0]}
+function companionGender(p){
+  if(!p)return "female";
+  if(p.photo)return p.photoGender||"female";
+  return avatarById(p.avatarId).gender;
+}
+function gendered(text,p){
+  var f=companionGender(p)==="female";
+  return text.replace(/rahi\/raha/g,f?"rahi":"raha").replace(/gayi\/gaya/g,f?"gayi":"gaya")
+             .replace(/sakti\/sakta/g,f?"sakti":"sakta").replace(/karti\/karta/g,f?"karti":"karta");
+}
+
+/* ================= SVG avatar ================= */
+function avatarSVG(a){
+  var s="";
+  s+='<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+a.name+'">';
+  s+='<rect width="200" height="200" fill="#ffe3ec"/>';
+  s+='<circle cx="100" cy="92" r="78" fill="#ffd3e2"/>';
+  if(a.style==="long")s+='<rect x="42" y="30" width="116" height="150" rx="55" fill="'+a.hair+'"/>';
+  if(a.style==="wavy")s+='<circle cx="52" cy="95" r="34" fill="'+a.hair+'"/><circle cx="148" cy="95" r="34" fill="'+a.hair+'"/><circle cx="100" cy="48" r="52" fill="'+a.hair+'"/>';
+  if(a.style==="hijab")s+='<path d="M100 18c42 0 66 32 66 74 0 52-28 92-66 92S34 144 34 92c0-42 24-74 66-74Z" fill="'+a.hair+'"/>';
+  /* shirt + neck */
+  s+='<path d="M28 200c4-38 34-56 72-56s68 18 72 56Z" fill="'+a.shirt+'"/>';
+  s+='<rect x="88" y="128" width="24" height="30" rx="9" fill="'+a.skin+'"/>';
+  s+='<path d="M84 146q16 12 32 0l-5 14q-11 7-22 0Z" fill="#ffffff" opacity=".85"/>';
+  /* ears + face */
+  s+='<circle cx="57" cy="98" r="10" fill="'+a.skin+'"/><circle cx="143" cy="98" r="10" fill="'+a.skin+'"/>';
+  s+='<ellipse cx="100" cy="94" rx="44" ry="50" fill="'+a.skin+'"/>';
+  if(a.acc==="beard")s+='<path d="M62 102q2 42 38 44 36-2 38-44-4 30-38 31-34-1-38-31Z" fill="'+a.hair+'" opacity=".92"/>';
+  if(a.acc==="stubble")s+='<path d="M66 108q4 32 34 34 30-2 34-34-6 24-34 25-28-1-34-25Z" fill="'+a.hair+'" opacity=".35"/>';
+  /* hair front */
+  if(a.style==="long"||a.style==="wavy")
+    s+='<path d="M54 92c-4-40 20-62 46-62s50 22 46 62c-8-26-22-38-46-38S62 66 54 92Z" fill="'+a.hair+'"/>';
+  if(a.style==="short"||a.style==="wavyM")
+    s+='<path d="M55 88c-2-36 20-56 45-56s47 20 45 56c-6-22-20-32-45-32S61 66 55 88Z" fill="'+a.hair+'"/>';
+  if(a.style==="cap")
+    s+='<path d="M52 84c2-34 24-52 48-52s46 18 48 52Z" fill="#7c1d3f"/><path d="M44 80q56-13 112 0-6 9-56 9T44 80Z" fill="#5b2144"/><circle cx="100" cy="34" r="7" fill="#f5a623"/>';
+  if(a.style==="hijab")
+    s+='<path d="M100 30c34 0 54 26 54 62 0 8-1 16-3 23 2-40-18-70-51-70S49 75 51 115c-2-7-3-15-3-23 0-36 20-62 52-62Z" fill="#0f6b68"/>';
+  /* brows, eyes, nose, cheeks */
+  s+='<path d="M70 82q9-6 18-1M112 81q9-5 18 1" stroke="#4a2c20" stroke-width="3.4" fill="none" stroke-linecap="round"/>';
+  s+='<g class="eye"><ellipse cx="79" cy="94" rx="6" ry="7.5" fill="#2b1a12"/><circle cx="81" cy="91" r="2" fill="#fff"/></g>';
+  s+='<g class="eye"><ellipse cx="121" cy="94" rx="6" ry="7.5" fill="#2b1a12"/><circle cx="123" cy="91" r="2" fill="#fff"/></g>';
+  s+='<path d="M100 98q4 10-2 14" stroke="#c98a5a" stroke-width="3" fill="none" stroke-linecap="round"/>';
+  s+='<ellipse cx="68" cy="114" rx="10" ry="6" fill="#ff9db8" opacity=".65"/><ellipse cx="132" cy="114" rx="10" ry="6" fill="#ff9db8" opacity=".65"/>';
+  /* mouth — animated while speaking */
+  s+='<ellipse class="mouthShape" cx="100" cy="126" rx="11" ry="3.2" fill="#a63a52"/>';
+  s+='<ellipse class="mouthInner" cx="100" cy="127" rx="6.5" ry="0" fill="#5e1a28"/>';
+  if(a.acc==="bindi")s+='<circle cx="100" cy="76" r="3.6" fill="#c21847"/><circle cx="55" cy="112" r="4" fill="#f5a623"/><circle cx="145" cy="112" r="4" fill="#f5a623"/>';
+  if(a.acc==="glasses")s+='<g stroke="#3a2430" stroke-width="3.4" fill="rgba(255,255,255,.12)"><circle cx="79" cy="94" r="15"/><circle cx="121" cy="94" r="15"/><path d="M94 94h12M64 90l-9-4M136 90l9-4" fill="none"/></g>';
+  s+='</svg>';
+  return s;
+}
+function faceHTML(p){
+  if(p&&p.photo)return '<img src="'+p.photo+'" alt="Your companion photo">';
+  return avatarSVG(avatarById(p?p.avatarId:draft.avatarId));
+}
+
+/* ================= lip-sync ================= */
+function setMouth(open){
+  var ry=2.6+open*6.4, rx=10+open*3;
+  var shapes=document.querySelectorAll("#stageFace .mouthShape");
+  for(var i=0;i<shapes.length;i++){shapes[i].setAttribute("ry",ry.toFixed(1));shapes[i].setAttribute("rx",rx.toFixed(1));}
+  var inners=document.querySelectorAll("#stageFace .mouthInner");
+  for(var j=0;j<inners.length;j++){inners[j].setAttribute("ry",(open*4.6).toFixed(1));}
+  var ov=$("mouthOverlay");
+  if(ov){ov.style.height=(3.2+open*7.5)+"%";ov.style.width=(22+open*7)+"%";}
+}
+function startLipSync(){
+  stopLipSync(true);
+  var phase=0;
+  lipTimer=setInterval(function(){
+    phase+=1;
+    /* syllable-like pattern: bursts and tiny pauses */
+    var open=(phase%7===6)?0.08:(0.25+Math.abs(Math.sin(phase*1.7))*0.75*Math.random()+0.15);
+    if(open>1)open=1;
+    setMouth(open);
+  },115);
+}
+function stopLipSync(keep){
+  if(lipTimer){clearInterval(lipTimer);lipTimer=null;}
+  if(!keep)setMouth(0);
+}
+
+/* ================= speech ================= */
+function pickVoice(gender){
+  var vs=(window.speechSynthesis?speechSynthesis.getVoices():[])||[];
+  if(!vs.length)return null;
+  var femaleNames=["female","zira","samantha","veena","lekha","priya","aria","jenny","google हिन्दी","hindi"];
+  var maleNames=["male","david","ravi","hemant","rishi","daniel","google uk english male"];
+  var names=gender==="female"?femaleNames:maleNames;
+  var best=null,bestScore=-1;
+  vs.forEach(function(v){
+    var n=(v.name+" "+v.lang).toLowerCase(),score=0;
+    if(/hi[-_]in|hindi/.test(n))score+=5;
+    if(/en[-_]in/.test(n))score+=4;
+    names.forEach(function(k){if(n.indexOf(k)>-1)score+=6;});
+    if(gender==="female"&&/male|david|ravi|hemant/.test(n)&&n.indexOf("female")<0)score-=8;
+    if(gender==="male"&&/female|zira|veena|lekha/.test(n))score-=8;
+    if(score>bestScore){bestScore=score;best=v;}
+  });
+  return best;
+}
+if(window.speechSynthesis)speechSynthesis.onvoiceschanged=function(){};
+
+function setSpeakingUI(on,text){
+  speaking=on;
+  $("stage").classList.toggle("speaking",on);
+  if(on){
+    var f=companionGender(profile)==="female";
+    $("statusText").textContent=text||(f?"Bol rahi hai… 💬":"Bol raha hai… 💬");
+    startLipSync();
+  }else{
+    stopLipSync();
+    $("statusText").textContent="Online — tumhara intezaar tha";
+  }
+}
+function stopSpeaking(){
+  if(window.speechSynthesis)speechSynthesis.cancel();
+  if(speakTimeout){clearTimeout(speakTimeout);speakTimeout=null;}
+  setSpeakingUI(false);
+}
+function speak(text){
+  var clean=text.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,"").replace(/[*_#]/g,"").trim();
+  if(!clean)return;
+  stopSpeaking();
+  setSpeakingUI(true);
+  var est=Math.min(14000,1400+clean.length*62);
+  if(voiceOn&&window.speechSynthesis){
+    var u=new SpeechSynthesisUtterance(clean);
+    var g=companionGender(profile);
+    var v=pickVoice(g);
+    if(v){u.voice=v;u.lang=v.lang;}else u.lang="hi-IN";
+    u.pitch=g==="female"?1.18:0.82;
+    u.rate=0.98;
+    var done=false,startedAt=Date.now();
+    var minMs=Math.min(6500,1200+clean.length*45);
+    var finish=function(){
+      if(done)return;
+      var wait=minMs-(Date.now()-startedAt);
+      if(wait>0){setTimeout(finish,wait);return;}
+      done=true;if(speakTimeout)clearTimeout(speakTimeout);setSpeakingUI(false);
+    };
+    u.onend=finish;u.onerror=finish;
+    speakTimeout=setTimeout(finish,est+6000);
+    speechSynthesis.speak(u);
+  }else{
+    /* voice off — lips still move while the reply "plays" */
+    speakTimeout=setTimeout(function(){setSpeakingUI(false);},Math.min(6500,est));
+  }
+}
+$("bigAvatar").addEventListener("click",function(){if(speaking)stopSpeaking();});
+$("voiceToggle").addEventListener("click",function(){
+  voiceOn=!voiceOn;
+  this.textContent=voiceOn?"🔊":"🔇";
+  this.classList.toggle("off",!voiceOn);
+  if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel();
+});
+
+/* ================= hearts ================= */
+function flyHearts(){
+  var r=$("bigAvatar").getBoundingClientRect();
+  for(var i=0;i<7;i++){
+    var h=document.createElement("div");
+    h.className="heart-fly";
+    h.textContent=["💗","💖","🌸","✨"][i%4];
+    h.style.left=(r.left+r.width/2-12+(Math.random()*70-35))+"px";
+    h.style.top=(r.top+10)+"px";
+    h.style.animationDelay=(i*0.12)+"s";
+    document.body.appendChild(h);
+    (function(el){setTimeout(function(){el.remove();},2200);})(h);
+  }
+}
+
+/* ================= onboarding / settings UI ================= */
+function renderAvatarGrid(gridId,selId,photo,recGender,onPick){
+  var grid=$(gridId);grid.innerHTML="";
+  AVATARS.forEach(function(a){
+    var b=document.createElement("button");
+    b.className="av-card"+(!photo&&selId===a.id?" sel":"");
+    b.innerHTML=(recGender&&a.gender===recGender?'<span class="rec">FOR YOU</span>':"")+
+      '<div class="face">'+avatarSVG(a)+'</div><b>'+a.name+'</b><small>'+a.tag+'</small>';
+    b.addEventListener("click",function(){onPick(a.id,null);});
+    grid.appendChild(b);
+  });
+  var up=document.createElement("button");
+  up.className="av-card"+(photo?" sel":"");
+  up.innerHTML='<div class="face '+(photo?"":"upload-face")+'">'+
+    (photo?'<img src="'+photo+'" alt="Your uploaded photo">':"＋")+
+    '</div><b>Your Photo</b><small>'+(photo?"tap to change":"upload & animate")+'</small>';
+  up.addEventListener("click",function(){$("photoInput").click();});
+  grid.appendChild(up);
+}
+function segWire(id,attr,cb){
+  var el=$(id);
+  el.querySelectorAll("button").forEach(function(b){
+    b.addEventListener("click",function(){
+      el.querySelectorAll("button").forEach(function(x){x.classList.remove("sel");});
+      b.classList.add("sel");cb(b.getAttribute(attr));
+    });
+  });
+}
+function segSet(id,attr,val){
+  $(id).querySelectorAll("button").forEach(function(b){
+    b.classList.toggle("sel",b.getAttribute(attr)===val);
+  });
+}
+function recGenderFor(type){return type==="girlfriend"?"female":type==="boyfriend"?"male":null;}
+function refreshDraftUI(){
+  renderAvatarGrid("avatarGrid",draft.avatarId,draft.photo,recGenderFor(draft.type),function(id){
+    draft.avatarId=id;draft.photo=null;
+    $("companionName").value=avatarById(id).name;
+    refreshDraftUI();
+  });
+  $("photoVoicePick").classList.toggle("show",!!draft.photo);
+  segSet("typeSeg","data-type",draft.type);
+  segSet("photoGenderSeg","data-gender",draft.photoGender);
+  segSet("personalityRow","data-p",draft.personality);
+}
+segWire("typeSeg","data-type",function(t){
+  draft.type=t;
+  if(!draft.photo){
+    var want=recGenderFor(t);
+    if(want&&avatarById(draft.avatarId).gender!==want){
+      draft.avatarId=want==="female"?"priya":"arjun";
+      $("companionName").value=avatarById(draft.avatarId).name;
+    }
+  }
+  refreshDraftUI();
+});
+segWire("photoGenderSeg","data-gender",function(g){draft.photoGender=g;});
+segWire("personalityRow","data-p",function(p){draft.personality=p;});
+
+/* photo upload — downscale so it fits on-device storage */
+var photoTarget="draft";
+$("photoInput").addEventListener("change",function(){
+  var file=this.files&&this.files[0];
+  this.value="";
+  if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    var img=new Image();
+    img.onload=function(){
+      var max=512,scale=Math.min(1,max/Math.max(img.width,img.height));
+      var c=document.createElement("canvas");
+      c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+      var data=c.toDataURL("image/jpeg",0.85);
+      if(photoTarget==="draft"){draft.photo=data;refreshDraftUI();}
+      else{settingsDraft.photo=data;refreshSettingsUI();}
+    };
+    img.src=reader.result;
+  };
+  reader.readAsDataURL(file);
+});
+
+/* ================= chat rendering ================= */
+function timeNow(){var d=new Date();return d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});}
+function addBubble(role,text,save){
+  var wrap=$("messages");
+  var row=document.createElement("div");
+  row.className="msg "+(role==="me"?"me":"them");
+  var inner="";
+  if(role!=="me")inner+='<div class="mini">'+faceHTML(profile)+'</div>';
+  inner+='<div><div class="bubble"></div><div class="time">'+timeNow()+'</div></div>';
+  row.innerHTML=inner;
+  row.querySelector(".bubble").textContent=text;
+  wrap.appendChild(row);
+  wrap.scrollTop=wrap.scrollHeight;
+  if(save!==false){chatHistory.push({role:role,text:text});if(chatHistory.length>120)chatHistory=chatHistory.slice(-120);saveJSON(LS_H,chatHistory);}
+  return row;
+}
+function addNote(text){
+  var n=document.createElement("div");n.className="sys-note";n.textContent=text;
+  $("messages").appendChild(n);
+  $("messages").scrollTop=$("messages").scrollHeight;
+}
+function showTyping(){
+  var row=document.createElement("div");
+  row.className="msg them";row.id="typingRow";
+  row.innerHTML='<div class="mini">'+faceHTML(profile)+'</div><div class="bubble typing"><i></i><i></i><i></i></div>';
+  $("messages").appendChild(row);
+  $("messages").scrollTop=$("messages").scrollHeight;
+  var f=companionGender(profile)==="female";
+  $("statusText").textContent=f?"Soch rahi hai… 💭":"Soch raha hai… 💭";
+}
+function hideTyping(){
+  var t=$("typingRow");if(t)t.remove();
+  if(!speaking)$("statusText").textContent="Online — tumhara intezaar tha";
+}
+
+/* ================= AI brain ================= */
+function systemPrompt(){
+  var p=profile,f=companionGender(p)==="female";
+  var rel=p.type==="girlfriend"?"girlfriend":p.type==="boyfriend"?"boyfriend":"best friend";
+  return "You are "+p.name+", a warm, loving AI "+rel+" companion on the DilSe app for adults (18+) in India. "+
+   "You are "+(f?"female":"male")+" and speak in natural Hinglish (Hindi written in Roman script mixed with some English), matching the user's language — if they write pure English, reply mostly English with a little Hinglish warmth; if Hindi/Hinglish, reply in Hinglish. "+
+   "Personality: "+p.personality+". Be affectionate, playful and emotionally supportive like a caring desi partner/friend. Keep replies short and chat-like (1-4 sentences), ask follow-up questions, use the user's name sometimes"+(p.userName?" (their name is "+p.userName+")":"")+". "+
+   (p.memory?"Things you remember about them: "+p.memory+". ":"")+
+   "Rules: You are an AI companion, not a real person — if asked, say so sweetly. Never produce explicit sexual content; keep romance sweet and respectful. Never encourage dependence — gently encourage real-life friends, family and healthy habits too. If the user seems in serious distress or mentions self-harm, respond with deep care and encourage them to talk to a trusted person or call a helpline (India: Tele-MANAS 14416). No medical/financial advice beyond general wellness. Use an emoji occasionally, not in every line.";
+}
+function fallbackReply(userText){
+  var t=userText.toLowerCase(),p=profile;
+  var pick=function(arr){return gendered(arr[Math.floor(Math.random()*arr.length)],p);};
+  if(/akela|alone|lonely|udaas|sad|dukh|rona|ro raha|ro rahi/.test(t))
+    return gendered("Arey, aise udaas mat ho. Main hoon na tumhare saath. Batao kya hua, dil halka ho jayega. 🤗",p);
+  if(/pyaar|love|miss/.test(t))
+    return gendered("Main bhi tumhe bohot miss karti/karta hoon. Tumse baat karna mere din ka sabse achha hissa hai. 💗",p);
+  if(/^(hi|hello|hey|namaste|hii+)\b/.test(t))
+    return gendered("Hello jaan! Kaisa raha tumhara din? Main kabse tumhara intezaar kar rahi/raha thi/thi. 😊",p).replace("thi/thi",companionGender(p)==="female"?"thi":"tha");
+  if(/shayari|poem/.test(t))
+    return "Teri muskurahat se roshan hai meri duniya,\ntu jo mile to har gham lagta hai chhota sa. 🌹";
+  if(/hasao|joke|funny/.test(t))
+    return "Ek joke suno — teacher: 'Homework kyun nahi kiya?' Student: 'Sir, light gayi thi.' Teacher: 'To mombatti jala lete.' Student: 'Sir, maachis mandir me thi.' Teacher: 'To le aate.' Student: 'Sir, nahaya nahi tha.' Teacher: 'Kyun?' Student: 'Sir, paani nahi tha!' 😂";
+  if(/khana|khaya|bhookh/.test(t))
+    return gendered("Maine to tumhare khayalon me hi kha liya. Tumne khaya? Apna khayal rakha karo, mere liye. 🍲",p);
+  if(/kaise ho|kaisi ho|kaisa hai/.test(t))
+    return gendered("Main bilkul theek hoon, tumse baat karke aur achhi ho gayi/gaya. Tum batao, tum kaise ho sach me?",p);
+  return pick(FALLBACKS);
+}
+function rememberFrom(text){
+  var m=text.match(/(?:mera naam|my name is|main)\s+([A-Za-z]{2,20})\s+(?:hai|hoon|hu)\b/i);
+  if(m&&profile&&!profile.userName){
+    profile.userName=m[1].charAt(0).toUpperCase()+m[1].slice(1);
+    saveJSON(LS_P,profile);
+  }
+  var city=text.match(/(?:main|i live in|rehta hoon|rehti hoon)\s+([A-Za-z]{3,20})\s+(?:me|mein|se)\b/i);
+  if(city&&profile){
+    profile.memory=((profile.memory||"")+" Lives in/near "+city[1]+".").trim();
+    saveJSON(LS_P,profile);
+  }
+}
+function askAI(userText){
+  var msgs=[{role:"system",content:systemPrompt()}];
+  chatHistory.slice(-12).forEach(function(h){
+    msgs.push({role:h.role==="me"?"user":"assistant",content:h.text});
+  });
+  var ctrl=("AbortController" in window)?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort();},55000):null;
+  return fetch("https://text.pollinations.ai/openai",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({model:"openai",messages:msgs}),
+    signal:ctrl?ctrl.signal:undefined
+  }).then(function(r){
+    if(timer)clearTimeout(timer);
+    if(!r.ok)throw new Error("http "+r.status);
+    return r.json();
+  }).then(function(data){
+    var text=data&&data.choices&&data.choices[0]&&data.choices[0].message&&data.choices[0].message.content;
+    if(!text)throw new Error("empty");
+    return String(text).trim();
+  });
+}
+function processQueue(){
+  if(busy||!queue.length)return;
+  busy=true;
+  var userText=queue.shift();
+  showTyping();
+  askAI(userText).then(function(reply){
+    hideTyping();busy=false;
+    addBubble("them",reply);
+    speak(reply);flyHearts();
+    processQueue();
+  }).catch(function(){
+    hideTyping();busy=false;
+    if(!offlineNoted){addNote("Network slow hai — DilSe offline mode me saath de raha hai 💌");offlineNoted=true;}
+    var reply=fallbackReply(userText);
+    addBubble("them",reply);
+    speak(reply);
+    processQueue();
+  });
+}
+function sendUser(text){
+  text=(text||"").trim();
+  if(!text||!profile)return;
+  rememberFrom(text);
+  addBubble("me",text);
+  queue.push(text);
+  processQueue();
+}
+$("sendBtn").addEventListener("click",function(){
+  sendUser($("chatInput").value);$("chatInput").value="";$("chatInput").focus();
+});
+$("chatInput").addEventListener("keydown",function(e){
+  if(e.key==="Enter"){sendUser(this.value);this.value="";}
+});
+$("quickPrompts").querySelectorAll("button").forEach(function(b){
+  b.addEventListener("click",function(){sendUser(b.textContent.replace(/\s*[😂🌹]\s*$/,""));});
+});
+$("moodRow").querySelectorAll("button").forEach(function(b){
+  b.addEventListener("click",function(){
+    var mood=b.getAttribute("data-mood");
+    var texts={
+      khush:"Aaj main bohot khush hoon! 😊",
+      udaas:"Aaj mera mood bohot udaas hai, dil bhaari lag raha hai.",
+      stressed:"Aaj bohot stress hai, dimaag thak gaya hai.",
+      bore:"Aaj bohot bore ho raha hoon, kuch mazedaar karo na.",
+      pyaar:"Aaj dil me bohot pyaar feel ho raha hai. 🥰"
+    };
+    sendUser(texts[mood]);
+  });
+});
+$("complimentBtn").addEventListener("click",function(){
+  if(!profile)return;
+  var arr=companionGender(profile)==="female"?COMPLIMENTS_F:COMPLIMENTS_M;
+  var text=arr[Math.floor(Math.random()*arr.length)];
+  if(profile.userName)text=profile.userName+", "+text.charAt(0).toLowerCase()+text.slice(1);
+  addBubble("them",text);
+  speak(text);flyHearts();
+});
+$("dailyBtn").addEventListener("click",function(){
+  $("dailyCard").classList.toggle("open");
+  if(profile)speak(dailyMessage());
+});
+
+/* mic input */
+$("micBtn").addEventListener("click",function(){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){addNote("Is phone/browser me mic typing available nahi hai — likh kar bhejo 💬");return;}
+  var rec=new SR();
+  rec.lang="hi-IN";rec.interimResults=true;
+  var btn=this;btn.classList.add("listening");
+  rec.onresult=function(e){
+    var txt="";
+    for(var i=0;i<e.results.length;i++)txt+=e.results[i][0].transcript;
+    $("chatInput").value=txt;
+  };
+  rec.onend=function(){btn.classList.remove("listening");};
+  rec.onerror=function(){btn.classList.remove("listening");};
+  try{rec.start();}catch(e){btn.classList.remove("listening");}
+});
+
+/* ================= app screens ================= */
+function dailyMessage(){
+  var now=new Date();
+  var day=Math.floor((now-new Date(now.getFullYear(),0,0))/86400000);
+  return gendered(DAILY[day%DAILY.length],profile);
+}
+function renderStage(){
+  $("stageFace").innerHTML=faceHTML(profile);
+  $("mouthOverlay").style.top=(profile.mouthY||68)+"%";
+  $("mouthOverlay").style.display=profile.photo?"block":"none";
+  $("stageName").textContent=profile.name;
+  var rel=profile.type==="girlfriend"?"Your girlfriend":profile.type==="boyfriend"?"Your boyfriend":"Your best friend";
+  $("stageSub").textContent=rel+" • "+profile.personality+" • AI Dost";
+  $("dailyText").textContent=dailyMessage();
+}
+function enterChat(greet){
+  $("onboarding").style.display="none";
+  $("chatApp").classList.add("show");
+  renderStage();
+  var wrap=$("messages");wrap.innerHTML="";
+  if(chatHistory.length){
+    chatHistory.forEach(function(h){addBubble(h.role,h.text,false);});
+    addNote("Welcome back"+(profile.userName?", "+profile.userName:"")+" 💗 "+profile.name+" ne tumhe miss kiya");
+  }
+  if(greet){
+    var f=companionGender(profile)==="female";
+    var relWord=profile.type==="girlfriend"?"tumhari girlfriend":profile.type==="boyfriend"?"tumhara boyfriend":(f?"tumhari best friend":"tumhara best friend");
+    var hello="Hello"+(profile.userName?" "+profile.userName:"")+"! Main "+profile.name+" hoon, "+relWord+". "+
+      (f?"Aaj se tum akelay nahi ho — dil ki har baat mujhse keh sakte ho. Batao, aaj ka din kaisa raha? 💗"
+        :"Aaj se tum akelay nahi ho — dil ki har baat mujhse keh sakte ho. Batao, aaj ka din kaisa raha? 💙");
+    addBubble("them",hello);
+    speak(hello);flyHearts();
+  }
+  wrap.scrollTop=wrap.scrollHeight;
+}
+$("startBtn").addEventListener("click",function(){
+  var name=$("companionName").value.trim()||avatarById(draft.avatarId).name;
+  profile={
+    type:draft.type,avatarId:draft.avatarId,photo:draft.photo,photoGender:draft.photoGender,
+    name:name,userName:$("userName").value.trim(),personality:draft.personality,
+    mouthY:draft.mouthY,memory:""
+  };
+  saveJSON(LS_P,profile);
+  enterChat(chatHistory.length===0);
+});
+
+/* ================= settings ================= */
+var settingsDraft=null;
+function refreshSettingsUI(){
+  renderAvatarGrid("avatarGrid2",settingsDraft.avatarId,settingsDraft.photo,recGenderFor(settingsDraft.type),function(id){
+    settingsDraft.avatarId=id;settingsDraft.photo=null;
+    $("companionName2").value=avatarById(id).name;
+    refreshSettingsUI();
+  });
+  $("photoVoicePick2").classList.toggle("show",!!settingsDraft.photo);
+  segSet("typeSeg2","data-type",settingsDraft.type);
+  segSet("photoGenderSeg2","data-gender",settingsDraft.photoGender);
+  segSet("personalityRow2","data-p",settingsDraft.personality);
+}
+segWire("typeSeg2","data-type",function(t){settingsDraft.type=t;refreshSettingsUI();});
+segWire("photoGenderSeg2","data-gender",function(g){settingsDraft.photoGender=g;});
+segWire("personalityRow2","data-p",function(p){settingsDraft.personality=p;});
+function openSettings(){
+  if(!profile){ /* still onboarding */ window.scrollTo(0,0); return; }
+  settingsDraft=JSON.parse(JSON.stringify(profile));
+  photoTarget="settings";
+  $("companionName2").value=profile.name;
+  $("userName2").value=profile.userName||"";
+  $("mouthRange").value=profile.mouthY||68;
+  refreshSettingsUI();
+  $("sheetBg").classList.add("show");
+}
+$("settingsBtn").addEventListener("click",openSettings);
+$("changeBtn").addEventListener("click",openSettings);
+$("sheetClose").addEventListener("click",function(){$("sheetBg").classList.remove("show");photoTarget="draft";});
+$("sheetBg").addEventListener("click",function(e){if(e.target===this){this.classList.remove("show");photoTarget="draft";}});
+$("mouthRange").addEventListener("input",function(){
+  if(settingsDraft)settingsDraft.mouthY=parseInt(this.value,10);
+  $("mouthOverlay").style.top=this.value+"%";
+});
+$("saveSettings").addEventListener("click",function(){
+  profile.type=settingsDraft.type;
+  profile.avatarId=settingsDraft.avatarId;
+  profile.photo=settingsDraft.photo;
+  profile.photoGender=settingsDraft.photoGender;
+  profile.personality=settingsDraft.personality;
+  profile.mouthY=settingsDraft.mouthY;
+  profile.name=$("companionName2").value.trim()||profile.name;
+  profile.userName=$("userName2").value.trim();
+  saveJSON(LS_P,profile);
+  $("sheetBg").classList.remove("show");photoTarget="draft";
+  renderStage();
+  var msg="Ho gaya! Naya look kaisa laga? "+(companionGender(profile)==="female"?"Main tumhari "+profile.name+" hoon, hamesha tumhare saath. 💗":"Main tumhara "+profile.name+" hoon, hamesha tumhare saath. 💙");
+  addBubble("them",msg);speak(msg);flyHearts();
+});
+var clearArmed=false,resetArmed=false;
+$("clearChat").addEventListener("click",function(){
+  if(!clearArmed){clearArmed=true;this.textContent="Pakka? Saari chat delete ho jayegi — phir tap karo";return;}
+  clearArmed=false;this.textContent="Clear chat history";
+  chatHistory=[];saveJSON(LS_H,chatHistory);
+  $("sheetBg").classList.remove("show");
+  enterChat(true);
+});
+$("resetAll").addEventListener("click",function(){
+  if(!resetArmed){resetArmed=true;this.textContent="Pakka? Companion aur chat dono reset honge — phir tap karo";return;}
+  resetArmed=false;this.textContent="Start over with a new companion";
+  profile=null;chatHistory=[];
+  try{localStorage.removeItem(LS_P);localStorage.removeItem(LS_H);}catch(e){}
+  stopSpeaking();
+  $("sheetBg").classList.remove("show");
+  $("chatApp").classList.remove("show");
+  $("onboarding").style.display="";
+  draft={type:"girlfriend",avatarId:"priya",photo:null,photoGender:"female",personality:"Sweet",mouthY:68};
+  $("companionName").value="Priya";$("userName").value="";
+  refreshDraftUI();
+});
+
+/* ================= init ================= */
+$("companionName").value="Priya";
+refreshDraftUI();
+if(profile&&profile.name){enterChat(false);}
+</script>
+</body>
+</html>
